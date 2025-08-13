@@ -1,0 +1,218 @@
+/* Base reset + font */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Body content */
+body {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-image: url(Picsart.jpg);
+  background-size: cover;
+  background-repeat: no-repeat;
+  position: relative;
+  flex-direction: column;
+}
+
+/* Navbar */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 15px;
+  background: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(10px);
+  color: #000e1a;
+  z-index: 1000;
+}
+
+.nav-left {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.nav-right a {
+  margin-right: 12px;
+  text-decoration: none;
+  color: #000e1a;
+  font-size: 16px;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.nav-right a:hover {
+  color: #2f9fff;
+}
+
+/* Calculator container */
+.container {
+  position: relative;
+  width: 90%;
+  max-width: 300px;
+  border-radius: 12px;
+  padding: 10px 20px 20px;
+  margin-top: 20px;
+  background: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  border-radius: 8px;
+  z-index: 1;
+}
+
+.display {
+  height: 80px;
+  width: 100%;
+  outline: none;
+  border: none;
+  text-align: right;
+  margin-bottom: 10px;
+  font-size: 25px;
+  color: #000e1a;
+  backdrop-filter: blur(6px);
+  border-radius: 8px;
+  pointer-events: none;
+}
+
+.buttons {
+  display: grid;
+  grid-gap: 10px;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.buttons button {
+  padding: 12px;
+  border-radius: 6px;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  background-color: #eee;
+}
+
+.buttons button:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.buttons button:active {
+  transform: scale(0.99);
+}
+
+.operator {
+  color: #2f9fff;
+}
+
+/* Footer */
+.footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 15px;
+  color: #000e1a;
+  background: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+}
+
+.footer-left {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.footer-right a {
+  margin-left: 15px;
+  color: #000e1a;
+  font-size: 20px;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-right a:hover {
+  color: #2f9fff;
+}
+
+/* Tablets (<= 768px) */
+@media (max-width: 768px) {
+  .nav {
+    padding: 8px 12px;
+  }
+  .nav-left {
+    font-size: 16px;
+  }
+  .nav-right a {
+    font-size: 14px;
+    margin-right: 8px;
+  }
+  .container {
+    max-width: 300px;
+  }
+  .buttons button {
+    font-size: 18px;
+    padding: 10px;
+  }
+}
+
+/* Mobiles (<= 480px) */
+@media (max-width: 480px) {
+  .nav {
+    flex-wrap: wrap;
+    height: auto;
+    justify-content: center;
+    text-align: center;
+    padding: 6px 8px;
+  }
+  .nav-left {
+    width: 100%;
+    font-size: 15px;
+    margin-bottom: 4px;
+  }
+  .nav-right a {
+    font-size: 13px;
+    margin: 0 6px;
+  }
+  .container {
+    width: 65%;
+    /* padding: 8px 15px 15px; */
+    margin-top: 15px;
+  }
+  .display {
+    font-size: 22px;
+    height: 70px;
+  }
+  .buttons {
+    grid-gap: 8px;
+  }
+  .buttons button {
+    font-size: 16px;
+    padding: 8px;
+  }
+  .footer {
+    flex-direction: column;
+    height: auto;
+    padding: 8px 10px;
+  }
+  .footer-left {
+    font-size: 12px;
+    margin-bottom: 5px;
+  }
+  .footer-right a {
+    font-size: 18px;
+    margin-left: 10px;
+  }
+}
